@@ -25,6 +25,9 @@ const workouts = [{
 }];
 
 assert.strictEqual(Workouts.canEditWeights(workouts[0].workouts[0]), false);
+assert.strictEqual(Workouts.canEditWeights({
+  status: { trained: true, trainedDate: '2025-01-01' }
+}), false);
 
 const planned = Workouts.markDayStatus(workouts, 1, 'A', 'plan');
 const plannedDate = new Date().toISOString().slice(0, 10);

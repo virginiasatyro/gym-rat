@@ -99,7 +99,7 @@ const Workouts = (() => {
 
   function canEditWeights(day) {
     const status = getDayStatus(day);
-    return Boolean(status.trained);
+    return Boolean(status.trained && status.trainedDate === _localDateString());
   }
 
   function _localDateString(date = new Date()) {
