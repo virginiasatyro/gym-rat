@@ -380,10 +380,13 @@ const Workouts = (() => {
     return Number.isFinite(number) ? number : null;
   }
 
-  function formatWeight(weight) {
+  function formatWeight(weight, maximumFractionDigits = null) {
     const value = Number(weight);
     if (!Number.isFinite(value)) return "";
-    return value.toString().replace(".", ",");
+    const formattedValue = Number.isInteger(maximumFractionDigits)
+      ? Number(value.toFixed(maximumFractionDigits))
+      : value;
+    return formattedValue.toString().replace(".", ",");
   }
 
   const KG_TO_LB = 2.2046226218;
@@ -443,9 +446,9 @@ const Workouts = (() => {
     return numericValue;
   }
 
-  function formatDisplayWeight(value, unit) {
+  function formatDisplayWeight(value, unit, maximumFractionDigits = null) {
     const displayValue = getDisplayWeight(value, unit);
-    return displayValue === null ? "" : formatWeight(displayValue);
+    return displayValue === null ? "" : formatWeight(displayValue, maximumFractionDigits);
   }
 
   function setExerciseUnit(workouts, workoutId, dayId, exerciseId, unit) {

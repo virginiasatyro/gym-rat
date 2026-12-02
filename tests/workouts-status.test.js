@@ -209,6 +209,8 @@ assert.strictEqual(Workouts.toStorageKg(30, 'lb'), 30);
 assert.strictEqual(Workouts.toStorageKg(20, 'kg'), 20);
 assert.strictEqual(Workouts.getDisplayWeight(30, 'lb'), 30);
 assert.strictEqual(Workouts.formatDisplayWeight(30, 'lb'), '30');
+assert.strictEqual(Workouts.formatDisplayWeight(32.666666666666664, 'kg', 2), '32,67');
+assert.strictEqual(Workouts.formatDisplayWeight(32.6, 'kg', 2), '32,6');
 assert.strictEqual(Workouts.getExerciseUnit({ unit: 'lb' }), 'lb');
 assert.strictEqual(Workouts.getExerciseUnit({}), 'kg');
 assert.strictEqual(Workouts.getExerciseUnit({ exerciseId: 'supino-reto-halteres' }, [{

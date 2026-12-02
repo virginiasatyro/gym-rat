@@ -286,7 +286,7 @@ const UI = (() => {
         </div>
         <div>
           <dt>Media</dt>
-          <dd>${stats.average === null ? "-" : `${Workouts.formatDisplayWeight(stats.average, unit)} ${unitLabel}`}</dd>
+          <dd>${stats.average === null ? "-" : `${Workouts.formatDisplayWeight(stats.average, unit, 2)} ${unitLabel}`}</dd>
         </div>
         <div class="comment-stat">
           <dt>Comentário</dt>
@@ -518,7 +518,7 @@ const UI = (() => {
     if (num === 0) return "Igual";
     const cls = num > 0 ? "trend-up" : "trend-down";
     const sign = num > 0 ? "+" : "";
-    return `<span class="${cls}">${sign}${Workouts.formatDisplayWeight(num, unit)} ${Workouts.getUnitLabel(unit)}</span>`;
+    return `<span class="${cls}">${sign}${Workouts.formatDisplayWeight(num, unit, 2)} ${Workouts.getUnitLabel(unit)}</span>`;
   }
 
   return {

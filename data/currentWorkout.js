@@ -1,4 +1,4 @@
-﻿window.DEFAULT_WORKOUTS_VERSION = 2026110206;
+﻿window.DEFAULT_WORKOUTS_VERSION = 2026110207;
 window.CURRENT_WORKOUT = {
   id: 1,
   name: "Treino Novembro-Dezembro 2026",
